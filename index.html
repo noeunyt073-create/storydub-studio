@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StoryDub Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><span>StoryDub <b>Studio</b></span></div>
+      <div class="top-actions">
+        <button class="icon-btn" title="Undo">↶</button><button class="icon-btn" title="Redo">↷</button><span class="divider"></span>
+        <button class="top-btn">▣ <span>Project</span></button><button class="top-btn">⚙ <span>Settings</span></button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="media-panel panel">
+        <div class="panel-heading"><span>MEDIA PREVIEW</span><button class="dots">•••</button></div>
+        <div class="preview-wrap">
+          <div id="preview" class="preview empty"><div class="upload-icon">↑</div><strong>Drop video here</strong><small>MP4, MOV or image</small><button id="uploadBtn" class="purple-btn">Upload media</button><input id="fileInput" type="file" accept="video/*,image/*" hidden></div>
+          <div class="preview-overlay"><span id="mediaName">No media loaded</span><span id="timecode">00:00:00</span></div>
+        </div>
+        <div class="preview-controls"><button id="playBtn" class="play-btn">▶ Play</button><button id="stopBtn" class="control-btn">■</button><button class="control-btn">↺</button><input id="volume" type="range" value="82"><span class="volume-icon">◖</span></div>
+        <div class="media-meta"><span>00:00.00</span><span id="duration">00:00.00</span></div>
+        <div class="panel-heading assets-heading"><span>PROJECT ASSETS</span><button id="addAsset" class="add-small">＋ Add</button></div>
+        <div class="asset-list"><div class="asset active"><span class="asset-thumb">▸</span><div><b>main_video.mp4</b><small>24:28 · 1080p</small></div><span>•••</span></div><div class="asset"><span class="asset-thumb image">▧</span><div><b>background_music.mp3</b><small>03:42 · audio</small></div><span>•••</span></div></div>
+      </aside>
+
+      <section class="editor-area">
+        <div class="toolbar panel"><button id="addText">＋ Add Text</button><button id="editBtn">Edit</button><button id="deleteBtn">Delete</button><div class="toolbar-spacer"></div><button id="findBtn">⌕ Find & Replace</button><button id="scanBtn" class="purple-btn">✧ Scan Characters</button><button id="recapBtn" class="purple-btn">▣ Recap</button></div>
+
+        <div class="script-panel panel">
+          <div class="script-head"><span class="col-time">START</span><span class="col-time">END</span><span class="col-text">KHMER TEXT <em>(EDITABLE)</em></span><span class="col-voice">VOICE</span><span>AUDIO STATUS</span></div>
+          <div id="rows" class="script-rows"></div>
+          <div class="script-hint">Double-click <b>START / END / KHMER TEXT</b> to edit · click VOICE to choose Male/Female · click AUDIO to play</div>
+        </div>
+
+        <div class="timeline-panel panel">
+          <div class="timeline-toolbar"><span class="timeline-title">Timeline Editor</span><span id="currentTime">00:06 / 24:31</span><select id="language"><option>Khmer</option><option>English</option><option>Thai</option></select><button id="translateBtn" class="purple-btn">Translate</button><button id="generateBtn" class="purple-btn">Generate Audio</button><div class="timeline-tools"><span>Smart Fit</span><button>−</button><input type="range" value="36"><button>＋</button><button>⌕</button></div></div>
+          <div class="ruler"><span>00:00</span><span>00:30</span><span>01:00</span><span>01:30</span><span>02:00</span><span>02:30</span><span>03:00</span><span>03:30</span></div>
+          <div id="timeline" class="timeline"><div class="track-labels"><span>TEXT</span><span>AUDIO</span><span>BGM</span><span>BLUR</span></div><div class="track-area"><div class="playhead"></div><div id="textTrack" class="track text-track"></div><div id="audioTrack" class="track audio-track"></div><div class="track bgm-track"></div><div class="track blur-track"></div></div></div>
+        </div>
+        <footer class="bottom-bar"><button id="addBatch">＋ Add to Batch</button><button>◈ Batch Processing</button><span></span><button>Load BGM</button><button>Isolate BGM</button><button id="importSrt">Import SRT</button><button id="exportSrt">Export SRT</button><button id="exportVideo" class="export-btn">Export Video</button></footer>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
