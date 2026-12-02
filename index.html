@@ -23,7 +23,8 @@
       <aside class="media-panel panel">
         <div class="panel-heading"><span>MEDIA PREVIEW</span><button class="dots">•••</button></div>
         <div class="preview-wrap">
-          <div id="preview" class="preview empty"><div class="upload-icon">↑</div><strong>Drop video here</strong><small>MP4, MOV or image</small><button id="uploadBtn" class="purple-btn">Upload media</button><input id="fileInput" type="file" accept="video/*,image/*" hidden></div>
+          <div id="preview" class="preview empty"><div class="upload-icon">↑</div><strong>Drop video here</strong><small>MP4, MOV or image</small><button id="uploadBtn" class="purple-btn" type="button">Upload media</button></div>
+          <input id="fileInput" class="media-file-input" type="file" accept="video/*,image/*,.mp4,.mov,.webm,.m4v,.avi" aria-label="Choose video or image">
           <div class="preview-overlay"><span id="mediaName">No media loaded</span><span id="timecode">00:00:00</span></div>
         </div>
         <div class="preview-controls"><button id="playBtn" class="play-btn">▶ Play</button><button id="stopBtn" class="control-btn">■</button><button class="control-btn">↺</button><input id="volume" type="range" value="82"><span class="volume-icon">◖</span></div>
