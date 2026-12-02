@@ -32,3 +32,23 @@ $('#importSrt').onclick=()=>{const input=document.createElement('input');input.t
 document.querySelectorAll('.top-btn')[0].onclick=()=>{localStorage.setItem('storydub-project',JSON.stringify(rows));toast('Project saved in this browser')};document.querySelectorAll('.top-btn')[1].onclick=()=>toast('Settings ready for API configuration');$('#addBatch').onclick=()=>toast('Added to batch queue');$('#exportVideo').onclick=()=>toast('Export queue started');
 $('#timeline').onclick=e=>{if(!e.target.closest('.track-area'))return;const area=$('.track-area'),pct=(e.clientX-area.getBoundingClientRect().left)/area.clientWidth;selectedIndex=Math.min(rows.length-1,Math.max(0,Math.floor(pct*rows.length)));renderRows();syncMediaToRow(selectedIndex)};
 const saved=localStorage.getItem('storydub-project');if(saved)try{rows.splice(0,rows.length,...JSON.parse(saved))}catch{}renderRows();
+
+// Telegram Mini App integration. The editor still works normally in a browser.
+(function initTelegram(){
+  const tg=window.Telegram&&window.Telegram.WebApp;
+  if(!tg)return;
+  tg.ready();
+  tg.expand();
+  if(tg.disableVerticalSwipes)tg.disableVerticalSwipes();
+  document.documentElement.style.setProperty('--tg-bg',tg.backgroundColor||'#11121b');
+  if(tg.colorScheme==='light')document.body.classList.add('tg-light');
+  const user=tg.initDataUnsafe&&tg.initDataUnsafe.user;
+  if(user){const badge=document.createElement('span');badge.className='tg-user';badge.textContent=(user.first_name||'Telegram user');document.querySelector('.top-actions')?.prepend(badge)}
+  if(tg.MainButton){
+    tg.MainButton.setText('SAVE PROJECT');
+    tg.MainButton.setParams({color:'#7858f4',text_color:'#ffffff'});
+    tg.MainButton.onClick(()=>{localStorage.setItem('storydub-project',JSON.stringify(rows));tg.showPopup({title:'StoryDub Studio',message:'Project saved on this device.',buttons:[{type:'ok'}]})});
+    tg.MainButton.show();
+  }
+  if(tg.BackButton)tg.BackButton.onClick(()=>tg.close());
+})();
